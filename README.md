@@ -1,7 +1,7 @@
 # <p align="center">TaskFlow Frontend</p>
 
 <p align="center">
-  <img src="https://react.dev/images/brand/react.svg" width="90" alt="React Logo" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="90" alt="React Logo" />
 </p>
 
 <p align="center">
