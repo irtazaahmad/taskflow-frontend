@@ -1,75 +1,168 @@
-# React + TypeScript + Vite
+# <p align="center">TaskFlow Frontend</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<p align="center">
+  <img src="https://react.dev/images/brand/react.svg" width="90" alt="React Logo" />
+</p>
 
-Currently, two official plugins are available:
+<p align="center">
+  A modern, responsive task management application built with React, TypeScript, and Tailwind CSS.
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white" alt="Vite" />
+</p>
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Overview
 
-## Expanding the ESLint configuration
+TaskFlow is a full-stack task management application that helps users organize and manage their daily tasks efficiently.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The frontend provides a clean and responsive user interface, communicating with a secure REST API built using NestJS and MongoDB.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **User Authentication:** Register and log in securely.
+- **Session Persistence:** Restore authenticated sessions after refreshing the page.
+- **Protected Routes:** Restrict dashboard access to authenticated users.
+- **Task Management:** Create, view, update, and delete personal tasks.
+- **Task Completion:** Mark tasks as completed or pending.
+- **User-Specific Tasks:** Display only tasks belonging to the authenticated user.
+- **Responsive UI:** Clean interface designed with Tailwind CSS.
+- **API Integration:** Communicate with the backend using Axios.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech Stack
 
+| Technology | Purpose |
+|---|---|
+| React | UI development |
+| TypeScript | Type safety |
+| Tailwind CSS v4 | Styling |
+| Vite | Development and build tool |
+| React Router | Client-side routing |
+| Axios | HTTP requests |
+| NestJS | Backend API |
+| MongoDB | Database |
+
+## Project Structure
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── contexts/
+│   ├── layouts/
+│   ├── pages/
+│   ├── services/
+│   ├── hooks/
+│   ├── types/
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── .env.example
+├── .gitignore
+├── package.json
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Make sure you have the following installed:
 
+- Node.js
+- npm
+- Git
+- TaskFlow Backend API running locally
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/irtazaahmad/taskflow-frontend.git
 ```
+
+**2. Navigate to the project directory**
+
+```bash
+cd taskflow-frontend
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Configure environment variables**
+
+Create a `.env` file in the frontend root directory:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+**5. Start the development server**
+
+```bash
+npm run dev
+```
+
+The application will be available at:
+
+`http://localhost:5173`
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview production build |
+
+## Backend Integration
+
+TaskFlow Frontend communicates with the TaskFlow Backend API.
+
+**Backend Repository:**
+
+https://github.com/irtazaahmad/taskflow-backend
+
+The backend handles authentication, authorization, task operations, and database management.
+
+## Security
+
+- JWT-based authentication.
+- Protected frontend routes.
+- Authorization headers for authenticated API requests.
+- Environment variables for API configuration.
+- Backend-level user ownership validation.
+
+## Future Improvements
+
+- Task editing interface.
+- Task filtering and searching.
+- Task priority and due dates.
+- Dashboard statistics.
+- Dark mode.
+- Production deployment.
+
+## Author
+
+**Irtaza Ahmad**
+
+GitHub: https://github.com/irtazaahmad
+
+---
+
+<p align="center">
+  Built with ❤️ using React, TypeScript, and Tailwind CSS.
+</p>
